@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-024320-6B28-RankTwoHadamardProductBoundForInvertibleMatrices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every family $N=(N_n)_{n\\ge1}$ of normalized unitarily invariant norms, does there exist a real constant $c_2\\ge1$, depending only on $N$, such that for all integers $n\\ge1$ and all $G\\in\\mathbb C^{n\\times n}$ with $\\operatorname{rank}(G)=2$,\n$$\nc_2 \\inf_{W\\in\\operatorname{GL}_n(\\mathbb C)}\nN_n(W\\circ G)\\,N_n(W^{-1}\\circ G^{\\mathsf T})\n\\;\\ge\\;\n\\min_{P\\in\\mathcal P_n} N_n(P\\circ G)^2.\n$$",
+          "title": "Zhang and Li’s rank-two Hadamard product comparison over invertible matrices",
+          "value": "The question asks whether low rank alone permits a dimension-independent comparison between optimization over invertible matrices and discrete matching by permutations for every normalized unitarily invariant norm. The comparison arises from eigenvalue perturbation bounds."
+        },
+        "zh": {
+          "statement": "对每个归一化的酉不变范数族 $N=(N_n)_{n\\ge1}$，是否存在只依赖于 $N$ 的实常数 $c_2\\ge1$，使得对每个整数 $n\\ge1$ 和每个满足 $\\operatorname{rank}(G)=2$ 的 $G\\in\\mathbb C^{n\\times n}$，都有\n$$\nc_2 \\inf_{W\\in\\operatorname{GL}_n(\\mathbb C)}\nN_n(W\\circ G)\\,N_n(W^{-1}\\circ G^{\\mathsf T})\n\\;\\ge\\;\n\\min_{P\\in\\mathcal P_n} N_n(P\\circ G)^2.\n$$",
+          "title": "Zhang 与 Li 关于秩二情形下可逆矩阵哈达玛乘积的比较问题",
+          "value": "该问题检验仅凭秩二条件，能否对每个归一化酉不变范数，在可逆矩阵上的优化与置换匹配之间建立与维数无关的比较界。这个变分比较源于特征值扰动界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Lei-Hong Zhang",
+          "Ren-Cang Li"
+        ],
+        "locator": "Section Five, printed page nine, the question about equation one point two under the sole assumption that the matrix has rank exactly two.",
+        "path": "README.md",
+        "prior_credit": "Ren-Cang Li posed the general variational comparison in 1998. Lei-Hong Zhang and Ren-Cang Li posed the rank-two question in the cited preprint and proved the Frobenius norm case for every matrix rank. The discussion cites R. Bhatia, F. Kittaneh and Ren-Cang Li for results on structured matrices.",
+        "revision": "ad28b2164699caa70cb1497d1fcbef502c62601c",
+        "sha256": "b6c4b9d11771265c7ccd2b98702413f0db9c553dde885bd73d0c43238e7d7d31"
+      },
+      "state": "preparing",
+      "target_digest": "bc792599997e6d59018a812c69b0f9c9afa09b1e7fee1387596f1bf83068def8"
+    }
+  }
 }
