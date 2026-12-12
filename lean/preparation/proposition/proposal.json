@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every family $N=(N_n)_{n\\ge1}$ of normalized unitarily invariant norms, does there exist a real constant $c_2\\ge1$, depending only on $N$, such that for all integers $n\\ge1$ and all $G\\in\\mathbb C^{n\\times n}$ with $\\operatorname{rank}(G)=2$,\n$$\nc_2 \\inf_{W\\in\\operatorname{GL}_n(\\mathbb C)}\nN_n(W\\circ G)\\,N_n(W^{-1}\\circ G^{\\mathsf T})\n\\;\\ge\\;\n\\min_{P\\in\\mathcal P_n} N_n(P\\circ G)^2.\n$$",
+      "id": "norm-family-and-axioms",
+      "lean_fragment": "  let SquareMatrix := fun n : ℕ => Matrix (Fin n) (Fin n) ℂ\n  ∀ N : (n : ℕ) → SquareMatrix n → ℝ,\n    (∀ n : ℕ, 1 ≤ n →\n      (∀ A : SquareMatrix n, 0 ≤ N n A ∧ (N n A = 0 ↔ A = 0)) ∧\n      (∀ (z : ℂ) (A : SquareMatrix n), N n (z • A) = ‖z‖ * N n A) ∧\n      (∀ A B : SquareMatrix n, N n (A + B) ≤ N n A + N n B) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $N_n$ is a norm on complex $n\\times n$ matrices and satisfies $N_n(UAV)=N_n(A)$ for every matrix $A$ and all unitary matrices $U$ and $V$ of that size.",
+      "id": "unitary-invariance",
+      "lean_fragment": "      (∀ U A V : SquareMatrix n, Uᴴ * U = 1 → Vᴴ * V = 1 →\n        N n (U * A * V) = N n A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It agrees with the spectral norm on rank-one matrices, where the spectral and Frobenius norms coincide.",
+      "id": "rank-one-normalization",
+      "lean_fragment": "      (∀ A : SquareMatrix n, A.rank = 1 →\n        N n A = Real.sqrt (∑ i : Fin n, ∑ j : Fin n, ‖A i j‖ ^ 2))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every family $N=(N_n)_{n\\ge1}$ of normalized unitarily invariant norms, does there exist a real constant $c_2\\ge1$, depending only on $N$, such that for all integers $n\\ge1$ and all $G\\in\\mathbb C^{n\\times n}$ with $\\operatorname{rank}(G)=2$,",
+      "id": "uniform-constant-and-rank-two",
+      "lean_fragment": "    ∃ c₂ : ℝ, 1 ≤ c₂ ∧\n      ∀ n : ℕ, 1 ≤ n → ∀ G : SquareMatrix n, G.rank = 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\min_{P\\in\\mathcal P_n} N_n(P\\circ G)^2.",
+      "id": "permutation-minimum",
+      "lean_fragment": "        ∃ σ : Equiv.Perm (Fin n),\n          (∀ τ : Equiv.Perm (Fin n),\n            N n (σ.permMatrix ℂ ⊙ G) ≤ N n (τ.permMatrix ℂ ⊙ G)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nc_2 \\inf_{W\\in\\operatorname{GL}_n(\\mathbb C)}\nN_n(W\\circ G)\\,N_n(W^{-1}\\circ G^{\\mathsf T})\n\\;\\ge\\;\n\\min_{P\\in\\mathcal P_n} N_n(P\\circ G)^2.\n$$\n\n## Source or original work\n\nLei-Hong Zhang and Ren-Cang Li, On a Conjecture Related to Eigenvalue Perturbations, 2026 preprint, Section Five, printed page nine. The authors ask about equation one point two for matrices of rank exactly two.",
+      "id": "invertible-product-bound",
+      "lean_fragment": "          (∀ W : SquareMatrix n, IsUnit W.det →\n            N n (σ.permMatrix ℂ ⊙ G) ^ 2 ≤\n              c₂ * (N n (W ⊙ G) * N n (W⁻¹ ⊙ Gᵀ)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ad28b2164699caa70cb1497d1fcbef502c62601c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target makes the norm family and its normalization explicit. It gives a permutation attaining the discrete minimum and expresses the continuous comparison as a lower bound for every invertible matrix, with one constant for the entire norm family.",
+      "credit": "Lei-Hong Zhang and Ren-Cang Li pose the rank-two question in their September 2026 preprint. They credit Ren-Cang Li with the general Problem Three from 1998 and prove the Frobenius norm case at every rank. Bhatia, Kittaneh and Li prove structured cases cited in the discussion.",
+      "motivation": "The comparison arises from eigenvalue perturbation bounds. It asks whether rank two alone is enough to compare a product optimized over all invertible complex matrices with the squared norm obtained by the best permutation, with a factor independent of dimension.",
+      "statement": "For every family $N=(N_n)_{n\\ge1}$ of normalized unitarily invariant norms, does there exist a real constant $c_2\\ge1$, depending only on $N$, such that for all integers $n\\ge1$ and all $G\\in\\mathbb C^{n\\times n}$ with $\\operatorname{rank}(G)=2$,\n$$\nc_2 \\inf_{W\\in\\operatorname{GL}_n(\\mathbb C)}\nN_n(W\\circ G)\\,N_n(W^{-1}\\circ G^{\\mathsf T})\n\\;\\ge\\;\n\\min_{P\\in\\mathcal P_n} N_n(P\\circ G)^2.\n$$",
+      "title": "Zhang and Li’s rank-two Hadamard product comparison over invertible matrices"
+    },
+    "zh": {
+      "contribution": "Lean 目标明确写出范数族及其归一化，要求一个置换取得离散最小值，并把连续优化的比较表述为对每个可逆矩阵的逐点下界。一个常数须适用于该范数族的所有正维数。",
+      "credit": "Lei-Hong Zhang 与 Ren-Cang Li 在二〇二六年九月的预印本中提出秩二子问。该文将一九九八年的一般问题三归功于 Ren-Cang Li，并证明任意秩的 Frobenius 范数情形。讨论部分引用 Bhatia、Kittaneh 和 Li 对结构化矩阵的结果。",
+      "motivation": "这一比较来自特征值扰动界。问题询问，仅凭秩二条件，能否用与维数无关的因子，将在所有可逆复矩阵上优化的双因子乘积与最佳置换所得的范数平方联系起来。",
+      "statement": "对每个归一化的酉不变范数族 $N=(N_n)_{n\\ge1}$，是否存在只依赖于 $N$ 的实常数 $c_2\\ge1$，使得对每个整数 $n\\ge1$ 和每个满足 $\\operatorname{rank}(G)=2$ 的 $G\\in\\mathbb C^{n\\times n}$，都有\n$$\nc_2 \\inf_{W\\in\\operatorname{GL}_n(\\mathbb C)}\nN_n(W\\circ G)\\,N_n(W^{-1}\\circ G^{\\mathsf T})\n\\;\\ge\\;\n\\min_{P\\in\\mathcal P_n} N_n(P\\circ G)^2.\n$$",
+      "title": "Zhang 与 Li 关于秩二情形下可逆矩阵哈达玛乘积的比较问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-024320-6B28-RankTwoHadamardProductBoundForInvertibleMatrices",
+  "review_scope": {
+    "boundary_cases": "At dimension one, rank two is impossible. The finite permutation domain contains the identity, the invertible domain contains the identity matrix, and nonnegative factors allow zero values without division by a norm.",
+    "correspondence": {
+      "conclusion": "For each admissible norm family a real constant at least one bounds the squared permutation minimum by the scaled invertible-matrix product for all positive dimensions and all rank-two inputs.",
+      "correspondence": "Finiteness gives an attaining permutation. Norm nonnegativity makes minimizing the norm equivalent to minimizing its square. The positive constant and the bounded nonempty product range make the infimum comparison equivalent to a pointwise bound.",
+      "definitions": "The source uses square complex matrices, entrywise multiplication, ordinary transpose, matrix inverse, permutation matrices and norms invariant under left and right unitary multiplication.",
+      "hypotheses": "The admissible real-valued norms are normalized on rank-one matrices in every positive dimension. The comparison is for complex square matrices of rank exactly two and every invertible matrix of the same size.",
+      "reviewer": "site-review-2hMyteSlG1LCPydJHFbDp3louhFU3YKkqMA3N045d0U",
+      "scope": "This is the invertible two-factor question from the three comparisons explicitly posed by Zhang and Li in Section Five. The Frobenius norm result and structured cases supply partial evidence for this question.",
+      "source_statement": "Section Five on printed page nine asks about the rank-exactly-two instance of Equation One dot Two. Section One supplies the formula in Problem Three and the quantifiers in Conjecture One dot One."
+    },
+    "dependencies": "The target uses Mathlib matrix ranks, determinants, permutation matrices, inverses, transposes and Hadamard products, together with elementary real norm axioms. The comparison uses finite minimization and the lower-bound property of the real infimum.",
+    "domains": "Matrices are indexed by a finite set of size a positive natural number and have complex entries. Norm values and the comparison constant are real. Permutations are bijections of the same finite set.",
+    "nonvacuity": "The Frobenius norms form an admissible family. The identity matrix in dimension two gives a rank-two input, and both optimizer domains contain identity elements.",
+    "preparer": "site-publication-ad28b2164699caa70cb1497d1fcbef502c62601c",
+    "reviewer": "site-review-2hMyteSlG1LCPydJHFbDp3louhFU3YKkqMA3N045d0U",
+    "source_sha256": "b6c4b9d11771265c7ccd2b98702413f0db9c553dde885bd73d0c43238e7d7d31",
+    "target_digest": "bc792599997e6d59018a812c69b0f9c9afa09b1e7fee1387596f1bf83068def8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Lei-Hong Zhang",
+      "Ren-Cang Li"
+    ],
+    "locator": "Section Five, printed page nine, the question about equation one point two under the sole assumption that the matrix has rank exactly two.",
+    "path": "README.md",
+    "prior_credit": "Ren-Cang Li posed the general variational comparison in 1998. Lei-Hong Zhang and Ren-Cang Li posed the rank-two question in the cited preprint and proved the Frobenius norm case for every matrix rank. The discussion cites R. Bhatia, F. Kittaneh and Ren-Cang Li for results on structured matrices.",
+    "revision": "ad28b2164699caa70cb1497d1fcbef502c62601c",
+    "sha256": "b6c4b9d11771265c7ccd2b98702413f0db9c553dde885bd73d0c43238e7d7d31"
+  },
+  "source_digest": "b6c4b9d11771265c7ccd2b98702413f0db9c553dde885bd73d0c43238e7d7d31",
+  "sources": {
+    "README.md": {
+      "sha256": "b6c4b9d11771265c7ccd2b98702413f0db9c553dde885bd73d0c43238e7d7d31"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix\n\ndef wishpool_target_prop : Prop :=\n  let SquareMatrix := fun n : ℕ => Matrix (Fin n) (Fin n) ℂ\n  ∀ N : (n : ℕ) → SquareMatrix n → ℝ,\n    (∀ n : ℕ, 1 ≤ n →\n      (∀ A : SquareMatrix n, 0 ≤ N n A ∧ (N n A = 0 ↔ A = 0)) ∧\n      (∀ (z : ℂ) (A : SquareMatrix n), N n (z • A) = ‖z‖ * N n A) ∧\n      (∀ A B : SquareMatrix n, N n (A + B) ≤ N n A + N n B) ∧\n      (∀ U A V : SquareMatrix n, Uᴴ * U = 1 → Vᴴ * V = 1 →\n        N n (U * A * V) = N n A) ∧\n      (∀ A : SquareMatrix n, A.rank = 1 →\n        N n A = Real.sqrt (∑ i : Fin n, ∑ j : Fin n, ‖A i j‖ ^ 2))) →\n    ∃ c₂ : ℝ, 1 ≤ c₂ ∧\n      ∀ n : ℕ, 1 ≤ n → ∀ G : SquareMatrix n, G.rank = 2 →\n        ∃ σ : Equiv.Perm (Fin n),\n          (∀ τ : Equiv.Perm (Fin n),\n            N n (σ.permMatrix ℂ ⊙ G) ≤ N n (τ.permMatrix ℂ ⊙ G)) ∧\n          (∀ W : SquareMatrix n, IsUnit W.det →\n            N n (σ.permMatrix ℂ ⊙ G) ^ 2 ≤\n              c₂ * (N n (W ⊙ G) * N n (W⁻¹ ⊙ Gᵀ)))\n",
+    "state": "preparing",
+    "target_digest": "bc792599997e6d59018a812c69b0f9c9afa09b1e7fee1387596f1bf83068def8"
+  },
+  "target_id": "proposition"
+}

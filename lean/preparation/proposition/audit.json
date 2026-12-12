@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Nothing is required of the dimension-zero component. For each positive dimension the same norm axioms apply also to the zero matrix.",
+      "clause": "norm-family-and-axioms",
+      "conclusion": "These axioms specify the allowed families before the existential comparison constant is chosen, so its dependence is on the full family.",
+      "definitions": "SquareMatrix uses two copies of the same finite index set over the complex numbers, and each norm value is real.",
+      "dependencies": "The axioms use the absolute value on complex scalars and ordinary matrix addition and scalar multiplication from Mathlib.",
+      "hypotheses": "The Lean conjuncts express nonnegativity, vanishing exactly at zero, absolute homogeneity under complex scalars, and the triangle inequality.",
+      "nonvacuity": "The Frobenius norm satisfies these axioms in every positive dimension and gives a concrete eligible family.",
+      "quantifiers": "The leading quantifier ranges over a whole family of norms on complex square matrices. The norm laws hold at each positive size.",
+      "scope_and_credit": "Printed pages one and two set the complex matrix domain and state that the unitarily invariant norm is generic to matrix sizes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The argument also covers the identity multipliers and the zero matrix, which are included in the displayed universal quantifiers.",
+      "clause": "unitary-invariance",
+      "conclusion": "Multiplication on both sides preserves the norm value, giving the two-sided invariance used by the preprint.",
+      "definitions": "For square complex matrices the conjugate transpose times the matrix equals the identity exactly when the matrix is unitary.",
+      "dependencies": "The conditions use conjugate transpose for the unitary definition and ordinary matrix multiplication for the action.",
+      "hypotheses": "The left and right multipliers independently satisfy the unitary condition and no rank restriction is imposed on the matrix in the norm identity.",
+      "nonvacuity": "Identity matrices are valid unitary multipliers, and the Frobenius family is invariant under both unitary actions.",
+      "quantifiers": "For each positive dimension the invariance identity applies to every matrix of that dimension and to every pair of unitary multipliers.",
+      "scope_and_credit": "This clause expands the standard unitarily invariant norm named in the introduction on printed page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On a rank-one matrix there is exactly one nonzero singular value. At zero, the norm axioms give the value zero.",
+      "clause": "rank-one-normalization",
+      "conclusion": "The Lean equality makes the scaling coincide with the spectral normalization required by the preprint.",
+      "definitions": "The square root of the sum of squared entry magnitudes is the Frobenius norm, which equals the spectral norm on rank-one matrices.",
+      "dependencies": "The correspondence uses the usual equality between the Frobenius norm and the Euclidean norm of the singular values.",
+      "hypotheses": "The rank-one premise selects the inputs used to normalize the norm. The premises for the later comparison separately require rank two.",
+      "nonvacuity": "Every positive dimension contains a rank-one matrix unit, and the Frobenius family meets this normalization.",
+      "quantifiers": "Normalization is required for every rank-one matrix in each positive dimension of the norm family.",
+      "scope_and_credit": "Printed page one specifies agreement with the spectral norm on rank-one matrices, and printed page four gives the Schatten norm convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rank-two implication in dimension one is vacuous, while dimension two and higher can support the stated rank.",
+      "clause": "uniform-constant-and-rank-two",
+      "conclusion": "The same selected constant must work across dimensions and across all rank-two matrices, as in the source conjectural comparison.",
+      "definitions": "The matrix domain consists of complex square matrices, and the natural-number rank is constrained to be exactly two.",
+      "dependencies": "The clause uses Mathlib matrix rank over the complex field and the ordinary order on natural and real numbers.",
+      "hypotheses": "The constant is at least one. The positive-size and rank requirements are the only matrix size and rank assumptions for the comparison.",
+      "nonvacuity": "The two-dimensional identity gives a rank-two input and the Frobenius norm supplies an example of an admissible family.",
+      "quantifiers": "One real constant is chosen after fixing the entire norm family and before quantifying over the positive dimension and rank-two input.",
+      "scope_and_credit": "Conjecture One dot One on page two supplies the constant dependence. Zhang and Li pose the exact rank condition in Section Five on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Tied minima and a zero minimum are both allowed. The witness can be any permutation attaining the minimum norm.",
+      "clause": "permutation-minimum",
+      "conclusion": "The witnessed minimum of the norm yields the minimum of its square because squaring preserves order among nonnegative real numbers.",
+      "definitions": "A bijection of the finite index set gives a permutation matrix, and the Hadamard product with the input matrix is taken entrywise.",
+      "dependencies": "The clause uses the Mathlib permutation matrix and Hadamard product operations and the elementary order properties of nonnegative reals.",
+      "hypotheses": "The finite permutation domain contains the identity. The norm is nonnegative by the premises for the chosen dimension.",
+      "nonvacuity": "Every positive dimension has at least the identity permutation and there are only finitely many permutations of the index set.",
+      "quantifiers": "For every admissible rank-two input there is a permutation that minimizes the norm among every permutation of that size.",
+      "scope_and_credit": "The right-hand side of Equation One dot Two is the squared permutation minimum in the formula on printed page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity makes the invertible domain nonempty. A zero product is allowed, and the argument requires no attainment in that domain.",
+      "clause": "invertible-product-bound",
+      "conclusion": "The squared permutation minimum divided by the constant is a lower bound for all invertible products exactly when it is at most their infimum. This gives the source inequality direction.",
+      "definitions": "A unit determinant characterizes invertibility over the complex field. The second Hadamard factor uses the matrix inverse and the ordinary transpose of the input.",
+      "dependencies": "The clause uses determinant invertibility over the complex field and the real greatest-lower-bound characterization of a nonempty bounded-below range.",
+      "hypotheses": "The admissible family supplies nonnegative norm values, so the product range is bounded below, and the positive constant permits division by it.",
+      "nonvacuity": "The invertible identity matrix is a test point for every admissible input. The discrete minimizer is provided by the preceding clause.",
+      "quantifiers": "For the chosen family constant and each allowed input, the bound holds for every invertible matrix of the same dimension.",
+      "scope_and_credit": "Equation One dot Two on page two has the two displayed factors and the reverse inequality. Equation Four dot Five on page seven uses an infimum for the bound and discusses attainment separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f62b457b8bf83372b8f77dc6a4f26dd9765ffff9e10477f6ee4441ca90be49c8",
+  "repository": "lean4human/L4H-20261212-024320-6B28-RankTwoHadamardProductBoundForInvertibleMatrices",
+  "reviewer_operation": "site-review-2hMyteSlG1LCPydJHFbDp3louhFU3YKkqMA3N045d0U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed pages one and two establish the norm normalization, the complex square matrix domain, the two factors and the uniformity of the constant. The notation paragraph on page three distinguishes ordinary from conjugate transpose. Section Five on page nine explicitly poses the rank-two question for this equation. The target covers these hypotheses and the full reverse inequality through the finite permutation witness and every invertible matrix. Section Four takes the infimum in the lower bound before discussing attainment in the Frobenius equality. The Frobenius theorem, the all-rank characterization and the structured cases do not supply a complete answer for every normalized norm family at rank two.",
+  "source_digest": "b6c4b9d11771265c7ccd2b98702413f0db9c553dde885bd73d0c43238e7d7d31",
+  "target_id": "proposition"
+}
